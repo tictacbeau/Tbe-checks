@@ -1,404 +1,188 @@
-# Check Parsing System
+# Check Parser - Portable Flash Drive App
 
-A comprehensive Python-based system for parsing check information from multi-page documents. This system uses OCR, barcode detection, and a human-in-the-loop GUI to accurately extract check numbers, amounts, and payor information from batches of checks with backup documentation.
+Parse check information from multi-page documents and export to Excel.
 
-## Features
+## What It Does
 
-- **Multi-format Support**: Process PDFs, multi-page TIFFs, and standard image formats (JPG, PNG, BMP)
-- **Barcode Detection**: Automatically identifies check pages using barcode detection
-- **Backup Documentation Handling**: Groups backup/supporting documents with their corresponding checks
-- **OCR Text Extraction**: Uses Tesseract OCR to extract text from check images
-- **Intelligent Data Parsing**: Extracts check number, amount, and payor information
-- **Human Review GUI**: Interactive interface for verifying and correcting parsed data
-- **Excel Export**: Generates formatted Excel files with 3 columns (Check Number, Amount, Payor)
-- **Batch Processing**: Process multiple documents in a single run
-- **Confidence Scoring**: Provides confidence metrics for parsed data
+Extracts from check images:
+- **Check Number**
+- **Check Amount**
+- **Payor** (payee name)
 
-## System Requirements
+**Input:** PDF, multi-page TIFF, JPG, PNG, BMP
+**Output:** Excel file with 3 columns
 
-### Software Requirements
+**Features:**
+- Barcode detection to identify check pages
+- Groups checks with backup documentation
+- OCR text extraction
+- Manual review GUI for corrections
+- Batch processing support
 
-- **Python**: 3.8 or higher
-- **Tesseract OCR**: 4.0 or higher
-- **Poppler**: For PDF processing (pdf2image dependency)
+---
 
-### Operating System Support
+## Building the Portable App
 
-- Linux (Ubuntu, Debian, CentOS, etc.)
-- macOS
-- Windows
+### Requirements
+- Windows PC with internet (build computer only)
+- Admin rights (build computer only)
+- 8+ GB flash drive
 
-## Installation
+### Build Steps
 
-### 1. Install System Dependencies
+1. **Run the builder:**
+   ```powershell
+   Right-click BUILD_PORTABLE_APP.ps1 → "Run with PowerShell"
+   ```
 
-#### Ubuntu/Debian Linux
+2. **Wait ~10 minutes** while it downloads:
+   - Python embedded (25 MB)
+   - Tesseract OCR (80 MB)
+   - Poppler PDF tools (20 MB)
+   - Python packages (100 MB)
 
-```bash
-sudo apt-get update
-sudo apt-get install -y tesseract-ocr poppler-utils python3-tk
-sudo apt-get install -y libtesseract-dev libleptonica-dev
-sudo apt-get install -y zbar-tools libzbar0  # For barcode detection
-```
+3. **Copy to flash drive:**
+   - Copy the entire `CheckParser_Portable` folder to your flash drive
 
-#### macOS
+4. **Done!**
 
-```bash
-brew install tesseract poppler zbar
-```
+---
 
-#### Windows
+## Using on Any Windows PC
 
-1. Download and install [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki)
-2. Download and install [Poppler for Windows](https://github.com/oschwartz10612/poppler-windows/releases)
-3. Add Tesseract and Poppler to your system PATH
+1. Insert flash drive
+2. Navigate to `CheckParser_Portable` folder
+3. Double-click `RUN.bat`
+4. GUI opens - add check files
+5. Choose output location
+6. Click "Process Checks"
+7. Excel file created!
 
-### 2. Clone the Repository
+### Target PC Requirements:
+- ✅ Windows 7/8/10/11 (64-bit)
+- ✅ 2 GB RAM
+- ❌ No internet needed
+- ❌ No installation needed
+- ❌ No admin rights needed
 
-```bash
-git clone <repository-url>
-cd Tbe-checks
-```
-
-### 3. Create Virtual Environment (Recommended)
-
-```bash
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-### 4. Install Python Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-## Usage
-
-### Basic Usage
-
-Process a single PDF or image document:
-
-```bash
-python main.py input_checks.pdf -o output_results.xlsx
-```
-
-### Command Line Options
-
-```
-usage: main.py [-h] -o OUTPUT [--dpi DPI] [--no-gui] [--batch]
-               [--temp-dir TEMP_DIR] [--keep-temp]
-               input [input ...]
-
-positional arguments:
-  input                 Input document(s) (PDF, TIFF, or images)
-
-optional arguments:
-  -h, --help            Show this help message and exit
-  -o OUTPUT, --output OUTPUT
-                        Output Excel file or directory (for batch mode)
-  --dpi DPI             DPI for PDF conversion (default: 300)
-  --no-gui              Disable GUI review (auto-accept all parsed data)
-  --batch               Batch mode: process multiple files
-  --temp-dir TEMP_DIR   Custom temporary directory
-  --keep-temp           Keep temporary files after processing
-```
-
-### Examples
-
-#### Example 1: Basic Processing
-
-```bash
-python main.py checks_batch_001.pdf -o results.xlsx
-```
-
-This will:
-1. Extract all pages from the PDF
-2. Detect barcodes to identify check pages
-3. Group checks with their backup documentation
-4. Extract text using OCR
-5. Parse check number, amount, and payor
-6. Launch GUI for manual review of uncertain data
-7. Export results to `results.xlsx`
-
-#### Example 2: High-Resolution Processing
-
-```bash
-python main.py checks.pdf -o output.xlsx --dpi 400
-```
-
-Use higher DPI (400) for better OCR accuracy on poor quality scans.
-
-#### Example 3: Batch Processing
-
-```bash
-python main.py batch1.pdf batch2.pdf batch3.tiff -o output_folder/ --batch
-```
-
-Process multiple files and save results to separate Excel files in `output_folder/`.
-
-#### Example 4: Automated Processing (No GUI)
-
-```bash
-python main.py checks.pdf -o results.xlsx --no-gui
-```
-
-Skip the manual review GUI and automatically accept all parsed data (useful for high-quality scans).
-
-#### Example 5: Keep Temporary Files
-
-```bash
-python main.py checks.pdf -o results.xlsx --keep-temp
-```
-
-Preserve the extracted page images for debugging or manual inspection.
-
-## How It Works
-
-### 1. Document Processing
-
-The system splits multi-page PDFs or TIFF files into individual page images:
-
-- PDFs are converted to images at specified DPI (default 300)
-- Multi-page TIFFs are split into separate pages
-- Single images are processed as-is
-
-### 2. Barcode Detection
-
-Each page is scanned for barcodes:
-
-- Pages **with barcodes** are identified as actual checks
-- Pages **without barcodes** following a check are considered backup documentation
-- Multiple barcode formats are supported
-
-### 3. Check Grouping
-
-The system groups pages intelligently:
-
-- Each check starts with a page containing a barcode
-- If a check has a "backup attached" stamp, subsequent pages (until the next barcode) are associated as backup
-- Each group contains the check page and its backup pages (if any)
-
-### 4. OCR and Data Extraction
-
-For each check:
-
-- Tesseract OCR extracts text from the check image
-- The data parser uses regex patterns to identify:
-  - **Check Number**: Patterns like "Check #", "No.", etc.
-  - **Amount**: Dollar amounts ($1,234.56)
-  - **Payor**: Names following "Pay to the order of"
-- Confidence scores are calculated for each field
-
-### 5. Human Review
-
-If parsing confidence is low or data is missing:
-
-- A GUI window displays the check image
-- Pre-filled fields show the parsed data
-- Color-coded confidence scores indicate reliability
-- Users can correct or complete the information
-- Navigate between checks with Previous/Next buttons
-
-### 6. Excel Export
-
-Final results are exported to Excel with:
-
-- **3 main columns**: Check Number, Amount, Payor
-- **Formatted headers**: Bold, colored background
-- **Metadata sheet**: Processing statistics and confidence scores
-- **Professional formatting**: Borders, frozen headers, adjusted column widths
-
-## Output Format
-
-### Main Sheet: "Check Data"
-
-| Check Number | Amount      | Payor                    |
-|--------------|-------------|--------------------------|
-| 1001         | $1,234.56   | ABC Company LLC          |
-| 1002         | $500.00     | John Smith               |
-| 1003         | $2,750.33   | XYZ Corporation          |
-
-### Metadata Sheet
-
-| Property                      | Value     |
-|-------------------------------|-----------|
-| Total Checks                  | 25        |
-| Export Date                   | 2024-01-15|
-| Missing Check Numbers         | 0         |
-| Missing Amounts               | 1         |
-| Missing Payors                | 2         |
-| Avg Check Number Confidence   | 92%       |
-| Avg Amount Confidence         | 88%       |
-| Avg Payor Confidence          | 75%       |
-
-## Directory Structure
-
-```
-Tbe-checks/
-├── main.py                 # Main application entry point
-├── requirements.txt        # Python dependencies
-├── README.md              # This file
-├── src/                   # Source code modules
-│   ├── __init__.py
-│   ├── document_processor.py   # PDF/image splitting
-│   ├── barcode_detector.py     # Barcode detection
-│   ├── check_grouper.py        # Check/backup grouping
-│   ├── ocr_engine.py           # Text extraction
-│   ├── data_parser.py          # Data parsing logic
-│   ├── excel_exporter.py       # Excel generation
-│   └── gui_reviewer.py         # Review GUI
-├── check_parsing.log      # Application log file (auto-created)
-└── temp_YYYYMMDD_HHMMSS/  # Temporary files (auto-created)
-```
+---
 
 ## Troubleshooting
 
-### Common Issues
+### Build Issues
 
-#### 1. Tesseract Not Found
-
-**Error**: `TesseractNotFoundError`
-
-**Solution**:
-- Ensure Tesseract is installed (see Installation section)
-- Add Tesseract to your system PATH
-- On Linux: `which tesseract` should return a path
-
-#### 2. Poppler Not Found
-
-**Error**: `PDFInfoNotInstalledError`
-
-**Solution**:
-- Install Poppler (see Installation section)
-- On Linux: `which pdfinfo` should return a path
-
-#### 3. Low OCR Accuracy
-
-**Solutions**:
-- Increase DPI: `--dpi 400` or `--dpi 600`
-- Ensure input documents are high quality scans
-- Check that checks are properly aligned (not rotated)
-
-#### 4. Barcodes Not Detected
-
-**Solutions**:
-- Verify that checks actually have barcodes
-- Ensure barcode area is not obscured or damaged
-- Try processing individual pages to isolate the issue
-
-#### 5. GUI Not Launching
-
-**Solutions**:
-- Ensure python3-tk is installed (Linux)
-- For headless servers, use `--no-gui` flag
-- Check X11 forwarding if using SSH
-
-## Advanced Configuration
-
-### Customizing OCR Settings
-
-Edit `src/ocr_engine.py` to modify Tesseract configuration:
-
-```python
-# Default: '--psm 6' (single uniform block of text)
-# Other options:
-# '--psm 11' - Sparse text (for poorly formatted checks)
-# '--psm 3' - Fully automatic page segmentation
+**PowerShell script won't run**
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-### Customizing Data Parsing Patterns
+**Download fails**
+Check internet connection and retry
 
-Edit `src/data_parser.py` to add custom regex patterns:
+### Usage Issues
 
-```python
-# Add custom check number patterns
-self.check_number_patterns.append(r'your_custom_pattern')
+**RUN.bat does nothing**
+Check that `portable_python\python.exe` exists in the folder
 
-# Add custom amount patterns
-self.amount_patterns.append(r'your_amount_pattern')
-```
+**"Python not found" error**
+Re-run `BUILD_PORTABLE_APP.ps1`
 
-## API Usage
+**Low OCR accuracy**
+- Increase DPI to 400-600 in launcher
+- Use high-quality scans
+- Enable manual review mode
 
-Use the system programmatically in your Python code:
+**PDF processing fails**
+Verify `portable_poppler\Library\bin\pdfinfo.exe` exists
 
-```python
-from src import CheckParsingSystem
+---
 
-# Initialize system
-system = CheckParsingSystem(dpi=300, enable_gui=True)
-
-# Process a document
-result = system.process_document(
-    input_path='checks.pdf',
-    output_excel='results.xlsx'
-)
-
-# Check results
-if result['success']:
-    print(f"Processed {result['statistics']['total_checks']} checks")
-    print(f"Output: {result['output_file']}")
-else:
-    print(f"Error: {result['error']}")
-```
-
-## Performance Considerations
-
-- **Processing Speed**: ~5-10 seconds per check (depends on image quality and DPI)
-- **Memory Usage**: ~200-500 MB for typical batches (20-50 checks)
-- **Disk Space**: Temporary files are ~5-10 MB per page at 300 DPI
-
-### Optimization Tips
-
-1. **Use appropriate DPI**: 300 DPI is usually sufficient; 400-600 DPI for poor quality
-2. **Batch processing**: Process multiple documents in one run
-3. **SSD Storage**: Use SSD for temp directory for faster processing
-4. **Multi-threading**: Future enhancement (currently single-threaded)
-
-## Logging
-
-The system creates a log file `check_parsing.log` with detailed processing information:
+## What's Included
 
 ```
-2024-01-15 10:30:15 - INFO - Check Parsing System initialized
-2024-01-15 10:30:15 - INFO - Processing document: checks.pdf
-2024-01-15 10:30:16 - INFO - Extracted 15 pages
-2024-01-15 10:30:17 - INFO - Found 5 checks
-...
+CheckParser_Portable/
+├── RUN.bat                 ← Double-click to run
+├── launcher.py             ← GUI application
+├── main.py                 ← CLI application
+├── portable_python/        ← Python interpreter (bundled)
+├── portable_tesseract/     ← Tesseract OCR (bundled)
+├── portable_poppler/       ← Poppler tools (bundled)
+└── src/                    ← Application modules
 ```
 
-## Contributing
+**Total size:** ~500-800 MB
 
-Contributions are welcome! Please:
+---
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+## How It Works
 
-## License
+1. **Document Processing:** Splits PDFs/TIFFs into individual page images
+2. **Barcode Detection:** Identifies check pages by detecting barcodes
+3. **Check Grouping:** Groups checks with their backup documentation
+4. **OCR:** Extracts text using Tesseract
+5. **Data Parsing:** Extracts check number, amount, payor using regex patterns
+6. **Manual Review:** GUI for verifying/correcting data (optional)
+7. **Excel Export:** Generates formatted spreadsheet
 
-[Specify your license here]
+---
 
-## Support
+## Advanced Usage
 
-For issues, questions, or feature requests:
+### Command-Line Mode
 
-- Create an issue on GitHub
-- Check the troubleshooting section
-- Review the log file for error details
+```cmd
+portable_python\python.exe main.py input.pdf -o output.xlsx
+```
 
-## Changelog
+**Options:**
+- `--dpi 400` - Higher resolution for better OCR
+- `--no-gui` - Skip manual review
+- `--batch` - Process multiple files
+- `--help` - Show all options
 
-### Version 1.0.0 (Initial Release)
+### Customization
 
-- Multi-page PDF and TIFF processing
-- Barcode detection for check identification
-- OCR text extraction
-- Intelligent data parsing
-- Human review GUI
-- Excel export with formatting
-- Batch processing support
-- Comprehensive logging
+Edit source files to modify behavior:
+- `src/data_parser.py` - Parsing patterns
+- `src/ocr_engine.py` - OCR settings
+- `launcher.py` - GUI customization
+
+---
+
+## FAQ
+
+**Q: Do I need to rebuild for each flash drive?**
+A: No. Build once, copy the folder to unlimited flash drives.
+
+**Q: Can I run from network drive?**
+A: Yes, but slower. Better to copy to local PC first.
+
+**Q: Does it work on 32-bit Windows?**
+A: No, this is 64-bit only.
+
+**Q: Does it leave traces on host computer?**
+A: No system changes. May create temp files during processing but removes them.
+
+**Q: Can multiple people use copies simultaneously?**
+A: Yes, each flash drive works independently.
+
+---
+
+## Security & Privacy
+
+- ✅ All processing happens locally
+- ✅ No internet connection required
+- ✅ No data sent to external servers
+- ✅ No registry modifications
+- ✅ No system file changes
+- ✅ Runs in user space only
+
+---
+
+## Summary
+
+**Build once:** Run `BUILD_PORTABLE_APP.ps1`
+**Copy to flash drive:** Copy `CheckParser_Portable` folder
+**Use anywhere:** Insert USB, double-click `RUN.bat`, process checks
+
+**100% portable. Zero installation. Works everywhere.**

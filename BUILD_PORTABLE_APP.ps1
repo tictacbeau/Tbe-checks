@@ -84,11 +84,7 @@ Step "Copying application files"
 $appFiles = @(
     "launcher.py",
     "main.py",
-    "requirements.txt",
-    "README.md",
-    "QUICKSTART.md",
-    "PORTABLE_README.md",
-    "START_HERE.txt"
+    "requirements.txt"
 )
 
 foreach ($file in $appFiles) {
@@ -179,13 +175,13 @@ try {
     Write-OK "Downloaded Tesseract"
 
     # Extract using 7zip if available, otherwise run installer in silent mode
-    Write-Info "Extracting Tesseract..."
+    Write-Info "Installing Tesseract..."
 
-    # Try silent installation to portable folder
-    $tessInstallPath = "$OutputPath\portable_tesseract"
+    # Convert to absolute path for installer
+    $tessInstallPath = (Resolve-Path -Path $OutputPath).Path + "\portable_tesseract"
 
-    # Run installer silently
-    $installArgs = "/S /D=$tessInstallPath"
+    # Run installer silently (note: /D= must be last argument and path cannot have quotes)
+    $installArgs = "/S", "/D=$tessInstallPath"
     Start-Process -FilePath $tessExe -ArgumentList $installArgs -Wait -NoNewWindow
 
     Write-OK "Tesseract installed"
@@ -214,8 +210,20 @@ try {
         Write-OK "Downloaded Poppler"
 
         Write-Info "Extracting Poppler..."
-        Expand-Archive -Path $popplerZip -DestinationPath "$OutputPath\portable_poppler" -Force
-        Write-OK "Extracted Poppler"
+        # Extract to temp, then move contents (handles nested folder structure)
+        $tempPoppler = "$OutputPath\_temp\poppler_extract"
+        Expand-Archive -Path $popplerZip -DestinationPath $tempPoppler -Force
+
+        # Find Library folder and move it
+        $libraryFolder = Get-ChildItem -Path $tempPoppler -Recurse -Directory -Filter "Library" | Select-Object -First 1
+        if ($libraryFolder) {
+            Move-Item -Path $libraryFolder.FullName -Destination "$OutputPath\portable_poppler\" -Force
+            Write-OK "Extracted Poppler"
+        } else {
+            # If no Library subfolder, move everything
+            Move-Item -Path "$tempPoppler\*" -Destination "$OutputPath\portable_poppler\" -Force
+            Write-OK "Extracted Poppler"
+        }
     }
 } catch {
     Write-Fail "Failed to download Poppler: $_"
@@ -321,9 +329,6 @@ Problem: Low accuracy
 Solution: Increase DPI to 400-600 in launcher settings
 
 
-For full documentation, see: PORTABLE_README.md
-
-
 Version: 1.0.0 Portable
 Ready to use on any Windows PC!
 '@
@@ -412,7 +417,7 @@ if ($allGood) {
     Write-Fail "Some components are missing"
     Write-Host ""
     Write-Info "Missing components need to be added manually."
-    Write-Info "See PORTABLE_README.md for instructions."
+    Write-Info "See README.md for instructions."
     Write-Host ""
 }
 

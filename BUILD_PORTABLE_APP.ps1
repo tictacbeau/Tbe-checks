@@ -418,7 +418,3 @@ if ($allGood) {
 
 Write-Host ""
 Read-Host "Press Enter to exit"
-'@
-
-$builderContent | Out-File "BUILD_PORTABLE_APP.ps1" -Encoding UTF8
-Write-OK "Created BUILD_PORTABLE_APP.ps1"

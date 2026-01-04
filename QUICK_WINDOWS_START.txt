@@ -1,0 +1,126 @@
+================================================================================
+                    CHECK PARSER - WINDOWS 10 QUICK START
+================================================================================
+
+FIRST TIME SETUP (15 minutes):
+------------------------------
+
+1. Install Prerequisites:
+   - Python 3.8+ from https://www.python.org/downloads/
+   - Tesseract OCR from https://github.com/UB-Mannheim/tesseract/wiki
+   - Poppler from https://github.com/oschwartz10612/poppler-windows/releases
+
+2. Install Python Dependencies:
+   Open Command Prompt in this folder and run:
+
+   python -m venv venv
+   venv\Scripts\activate
+   pip install -r requirements.txt
+
+3. Create Desktop Shortcut:
+   Right-click "Create_Desktop_Shortcut.ps1" → "Run with PowerShell"
+
+   OR manually:
+   Right-click "Check_Parser.vbs" → "Create shortcut" → Move to Desktop
+
+================================================================================
+
+USING THE APPLICATION:
+---------------------
+
+1. Double-click "Check Parser" icon on your desktop
+
+2. Click "Add File(s)" to select your check documents (PDF, TIFF, images)
+
+3. Click "Browse..." to choose where to save the Excel file
+
+4. Click "Process Checks"
+
+5. Review and correct any data in the GUI (if enabled)
+
+6. Done! Your Excel file will have 3 columns:
+   - Check Number
+   - Amount
+   - Payor
+
+================================================================================
+
+FILE GUIDE:
+----------
+
+Desktop Shortcuts:
+  Check_Parser.vbs         - Main launcher (no console window) ← USE THIS
+  Check_Parser.bat         - Alternative launcher (shows console)
+  Check_Parser.ps1         - PowerShell launcher
+
+GUI Launcher:
+  launcher.py              - Graphical interface (runs from shortcuts above)
+
+Command Line:
+  main.py                  - Advanced command-line interface
+
+Setup:
+  Create_Desktop_Shortcut.ps1  - Auto-create desktop shortcut
+  WINDOWS_SETUP.md             - Complete Windows setup guide
+  requirements.txt             - Python dependencies
+
+Documentation:
+  README.md                - Full documentation
+  QUICKSTART.md            - Quick start guide
+  example_usage.py         - API usage examples
+
+================================================================================
+
+QUICK TROUBLESHOOTING:
+---------------------
+
+Problem: Python not found
+Fix: Install Python from https://www.python.org/downloads/
+     Make sure "Add Python to PATH" is checked during installation
+
+Problem: Tesseract not found
+Fix: Install Tesseract and add to PATH
+     See WINDOWS_SETUP.md for detailed instructions
+
+Problem: GUI doesn't open
+Fix: Run Check_Parser.bat instead to see error messages
+     Check check_parsing.log for details
+
+Problem: Low accuracy
+Fix: Increase DPI to 400-600 in the launcher options
+     Use clear, high-quality scans
+     Use the Review GUI to manually correct
+
+================================================================================
+
+COMMAND LINE USAGE (ADVANCED):
+-----------------------------
+
+Open Command Prompt in this folder:
+
+  venv\Scripts\activate
+  python main.py your_checks.pdf -o results.xlsx
+
+Options:
+  --dpi 400          Use higher resolution for better accuracy
+  --no-gui           Skip manual review (auto-accept parsed data)
+  --batch            Process multiple files
+  --help             Show all options
+
+================================================================================
+
+SUPPORT:
+-------
+
+- Read WINDOWS_SETUP.md for detailed setup instructions
+- Read README.md for complete documentation
+- Check check_parsing.log for error details
+- Run Check_Parser.bat to see console output
+
+================================================================================
+
+                        READY TO START!
+
+        Double-click the "Check Parser" icon on your desktop!
+
+================================================================================

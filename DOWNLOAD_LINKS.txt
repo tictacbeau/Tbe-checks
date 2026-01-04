@@ -1,0 +1,234 @@
+================================================================================
+               CHECK PARSER - PORTABLE EDITION DOWNLOAD LINKS
+================================================================================
+
+Use these links to download the portable components needed for setup.
+
+Total download size: ~500-800 MB
+Setup time: ~30 minutes
+
+================================================================================
+COMPONENT 1: PORTABLE PYTHON
+================================================================================
+
+Option A: Python Embedded Distribution (Recommended - Smaller, 25 MB)
+----------------------------------------------------------------------
+Official Python website:
+https://www.python.org/downloads/windows/
+
+Direct link to Python 3.11.8 embedded (64-bit):
+https://www.python.org/ftp/python/3.11.8/python-3.11.8-embed-amd64.zip
+
+Direct link to Python 3.12.2 embedded (64-bit):
+https://www.python.org/ftp/python/3.12.2/python-3.12.2-embed-amd64.zip
+
+Installation:
+1. Download the ZIP file
+2. Extract to: [FlashDrive]\Tbe-checks\portable_python\
+3. Done!
+
+
+Option B: WinPython (Full-Featured, 300 MB)
+-------------------------------------------
+Official WinPython website:
+https://winpython.github.io/
+
+SourceForge mirror:
+https://sourceforge.net/projects/winpython/files/
+
+Recommended: WinPython 3.11.x or 3.12.x (64-bit)
+
+Installation:
+1. Download the installer
+2. Run and extract to a temporary folder
+3. Copy the python-3.x.x.amd64 folder to portable_python\
+4. Done!
+
+================================================================================
+COMPONENT 2: TESSERACT OCR
+================================================================================
+
+Official repository (UB Mannheim):
+https://github.com/UB-Mannheim/tesseract/wiki
+
+Direct download (Latest stable - ~80 MB):
+https://digi.bib.uni-mannheim.de/tesseract/tesseract-ocr-w64-setup-5.3.3.20231005.exe
+
+Alternative versions:
+https://github.com/UB-Mannheim/tesseract/releases
+
+Installation:
+1. Download the .exe installer
+2. Run the installer
+3. When prompted for location, choose:
+   [FlashDrive]\Tbe-checks\portable_tesseract\
+4. Make sure to install:
+   - Tesseract executable
+   - English language data (eng.traineddata)
+   - Any other languages you need
+5. Done!
+
+Additional Language Data:
+https://github.com/tesseract-ocr/tessdata
+(Download .traineddata files and copy to portable_tesseract\tessdata\)
+
+================================================================================
+COMPONENT 3: POPPLER PDF TOOLS
+================================================================================
+
+Official repository:
+https://github.com/oschwartz10612/poppler-windows
+
+Latest releases:
+https://github.com/oschwartz10612/poppler-windows/releases
+
+Direct download (Latest - ~20 MB):
+https://github.com/oschwartz10612/poppler-windows/releases/latest
+
+Look for: Release-XX.XX.X-X.zip
+Example: Release-24.02.0-0.zip
+
+Installation:
+1. Download the Release ZIP file (NOT the source code)
+2. Extract the ZIP file
+3. Copy the extracted contents to:
+   [FlashDrive]\Tbe-checks\portable_poppler\
+4. Verify folder structure:
+   portable_poppler\Library\bin\pdfinfo.exe should exist
+5. Done!
+
+================================================================================
+QUICK SETUP CHECKLIST
+================================================================================
+
+[ ] 1. Copy Tbe-checks folder to flash drive
+
+[ ] 2. Download Python Embedded (25 MB)
+       Extract to: portable_python\
+
+[ ] 3. Download Tesseract installer (80 MB)
+       Install to: portable_tesseract\
+
+[ ] 4. Download Poppler release ZIP (20 MB)
+       Extract to: portable_poppler\
+
+[ ] 5. Run SETUP_PORTABLE.bat to install Python packages
+
+[ ] 6. Double-click RUN_PORTABLE.bat to test
+
+[ ] 7. Done! Copy flash drive to use on other PCs
+
+================================================================================
+FILE SIZE REQUIREMENTS
+================================================================================
+
+Flash Drive Space Needed:
+- Minimum: 8 GB flash drive
+- Recommended: 16 GB flash drive
+
+Component Sizes:
+- Python Embedded: ~25 MB (or WinPython: ~300 MB)
+- Tesseract OCR: ~80 MB
+- Poppler: ~20 MB
+- Python packages: ~100 MB
+- Application files: ~5 MB
+- Working space: ~500 MB (for temp files during processing)
+
+Total: ~730 MB minimum (or ~1 GB with WinPython)
+
+================================================================================
+ALTERNATIVE DOWNLOAD MIRRORS
+================================================================================
+
+If the above links are slow or unavailable:
+
+Python:
+- Official site: https://www.python.org
+- Mirror: https://www.python.org/ftp/python/
+
+Tesseract:
+- Main mirror: https://digi.bib.uni-mannheim.de/tesseract/
+- GitHub: https://github.com/UB-Mannheim/tesseract/releases
+
+Poppler:
+- GitHub only: https://github.com/oschwartz10612/poppler-windows/releases
+
+================================================================================
+VERIFICATION CHECKSUMS (OPTIONAL)
+================================================================================
+
+To verify your downloads (advanced users):
+
+Python 3.11.8 embedded (64-bit):
+MD5: Check https://www.python.org/downloads/release/python-3118/
+
+Tesseract 5.3.3:
+SHA256: Check GitHub release page
+
+Poppler:
+SHA256: Check GitHub release page
+
+Use certUtil (Windows) to verify:
+certUtil -hashfile filename.zip SHA256
+
+================================================================================
+TROUBLESHOOTING DOWNLOADS
+================================================================================
+
+Problem: Download is very slow
+Solution: Try alternative mirrors above, or download on different network
+
+Problem: Installer won't run
+Solution: Try "Run as administrator", or check antivirus isn't blocking
+
+Problem: ZIP won't extract
+Solution: Use 7-Zip (free) or WinRAR to extract
+
+Problem: Link gives 404 error
+Solution: Version may have changed, go to main page and find latest version
+
+Problem: Unsure which version to download
+Solution: Always choose:
+  - 64-bit (unless you have 32-bit Windows)
+  - Latest stable version
+  - Embedded/portable version when available
+
+================================================================================
+DOWNLOAD CHECKLIST WITH LINKS
+================================================================================
+
+Step 1: Python
+[ ] Go to: https://www.python.org/downloads/windows/
+[ ] Download: python-3.11.8-embed-amd64.zip
+[ ] Extract to: portable_python\
+
+Step 2: Tesseract
+[ ] Go to: https://github.com/UB-Mannheim/tesseract/wiki
+[ ] Download: tesseract-ocr-w64-setup-5.3.3.20231005.exe
+[ ] Install to: portable_tesseract\
+
+Step 3: Poppler
+[ ] Go to: https://github.com/oschwartz10612/poppler-windows/releases
+[ ] Download: Latest Release-XX.XX.X-X.zip
+[ ] Extract to: portable_poppler\
+
+Step 4: Setup
+[ ] Run: SETUP_PORTABLE.bat
+[ ] Verify all components found
+
+Step 5: Test
+[ ] Run: RUN_PORTABLE.bat
+[ ] Process a test check
+[ ] Success!
+
+================================================================================
+NEED HELP?
+================================================================================
+
+See PORTABLE_README.md for detailed instructions
+See WINDOWS_SETUP.md for Windows-specific guidance
+See README.md for full documentation
+
+================================================================================
+
+Last updated: 2024-01-04

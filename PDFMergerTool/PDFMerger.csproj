@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Target .NET 6.0 for Windows - widely compatible and supports single-file publish -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+
+    <!-- Application metadata -->
+    <AssemblyName>PDFMerger</AssemblyName>
+    <Product>PDF Merger Tool</Product>
+    <Version>1.0.0</Version>
+    <Authors>Tbe-checks</Authors>
+    <Description>Portable PDF merger - select, sort, and merge PDF files</Description>
+
+    <!-- Single-file publish settings -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+
+    <!-- Trim unused code to reduce file size -->
+    <PublishTrimmed>false</PublishTrimmed>
+
+    <!-- No admin rights required -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PdfSharp library for PDF manipulation -->
+    <PackageReference Include="PdfSharp" Version="6.1.1" />
+
+    <!-- Alternative: iText7 (AGPL license, more features)
+    <PackageReference Include="itext7" Version="8.0.2" />
+    -->
+  </ItemGroup>
+
+</Project>
